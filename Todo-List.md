@@ -1,0 +1,8 @@
+## Todo List
+
+* User management and session storing needs to be enhanced, current solution is very poor
+* Rewrite from materializecss to bootstrap, bootstrap is more standard and efficient, in materializecss there has to be written a lot of usefull code which implies bad maintenance.
+* A lot of things about forms, new Form class which handles bootstrap grid layout by default
+* Use different html text editor which does not generate kilobytes of html crap
+* Better handling of dates, maybe create DateHelper and do all needed stuff here
+* ... And a lot of bigger and smaller bugs and not ideal things
