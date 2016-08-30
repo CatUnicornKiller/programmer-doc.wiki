@@ -6,4 +6,5 @@
 * A lot of things about forms, new Form class which handles bootstrap grid layout by default
 * Use different html text editor which does not generate kilobytes of html crap
 * Better handling of dates, maybe create DateHelper and do all needed stuff here
+* Maybe, multiple language support, but its not number one priority
 * ... And a lot of bigger and smaller bugs and not ideal things
