@@ -7,5 +7,6 @@
 * A lot of things about forms, new Form class which handles bootstrap grid layout by default
 * Use different html text editor which does not generate kilobytes of html crap
 * Better handling of dates, maybe create DateHelper and do all needed stuff here
+* All uploaded files are now exposed to outside word this should be rewritten and use Nette FileResponse and checking of user roles
 * Maybe, multiple language support, but its not number one priority, english is sufficient
 * ... And a lot of bigger and smaller bugs and not ideal things
