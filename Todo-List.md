@@ -1,6 +1,7 @@
 ## Todo List
 
 * There are no tests!
+* Magic contants in code, move them to the configuration or static fields
 * Use of annotations, for instance for LoggedIn or request specification (GET, POST)
 * Rewrite from materializecss to bootstrap, bootstrap is more standard and efficient, in materializecss there has to be written a lot of useless code (forms) which implies bad maintenance.
 * A lot of things about forms, new Form class which handles bootstrap grid layout by default
