@@ -1,6 +1,6 @@
 # Home
 
-Welcome to the _Programmer Documentation_ for the **CUK** exchange system.
+Welcome to the _Programmer Documentation_ for the **CUK** exchange system. In here you can find any relevant information about deployment, architecture or payment gateway integration into your service.
 
 ## Contribution
 
@@ -9,5 +9,6 @@ Licensed under **MIT** license, this project is open for contribution for anyone
 ## Table of Contents
 * [[Home]]
 * [[Build and Deployment]]
+* [[Architecture]]
 * [[Payment Gateway]]
 * [[Todo List]]
