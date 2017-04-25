@@ -9,6 +9,7 @@ Licensed under **MIT** license, this project is open for contribution for anyone
 ## Table of Contents
 * [[Home]]
 * [[Build and Deployment]]
+* [[Configuration]]
 * [[Architecture]]
 * [[Payment Gateway]]
 * [[Todo List]]
