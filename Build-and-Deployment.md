@@ -24,9 +24,9 @@ It is critical that whole `app/`, `log/` and `temp/` directories are not accessi
 
 ### Payment Gateway Implementation
 
-In **CUK** system there is payment gateway for the purposes of paying for events by participants. For this, payment gateway provided by **FIO Bank** is used. FIO uses external payment gateway implementation called **EcommMerchant**. Due to unclear licensing of Ecomm software and its APIs, PHP class  `EcommMerchant\Merchant` is missing in the provided **CUK** implementation.
+In **CUK** system there is payment gateway for the purposes of paying for events by participants. For this, payment gateway provided by **FIO Bank** is used. FIO uses external payment gateway implementation called **EcommMerchant**. Due to unclear licensing of Ecomm software and its APIs, PHP class  `EcommMerchant\Merchant` is missing in the provided CUK implementation.
 
-**Merchant** class is responsible for calling remote payment gateway server API and performing start of the transaction, getting results, etc. Therefore not providing actual implementation is somehow hiding Ecomm API. If you want to use different payment gateway in your **CUK** deployment there have to be done probably extensive changes in the overall solution.
+**Merchant** class is responsible for calling remote payment gateway server API and performing start of the transaction, getting results, etc. Therefore not providing actual implementation is somehow hiding Ecomm API. If you want to use different payment gateway in your CUK deployment there have to be done probably extensive changes in the overall solution.
 
 More about payment gateway, its implementation and integration within external service, can be found in separate article [[Payment Gateway]].
 
@@ -36,7 +36,7 @@ The **CUK** system was developed and is ready to be served from the **Apache** w
 
 Of course you can use also **nginx** webserver, but the system does not provide support for it by default and you have to make sure, that all the directories which should not have been publicly accessible are not.
 
-The web application can be also started using built-in PHP webserver. But as stated above **CUK** only works with **HTTPS** protocol, therefore simple unsecure built-in server cannot be used.
+The web application can be also started using built-in PHP webserver. But as stated above CUK only works with **HTTPS** protocol, therefore simple unsecure built-in server cannot be used.
 
 ### Deployment in non-CZ country
 

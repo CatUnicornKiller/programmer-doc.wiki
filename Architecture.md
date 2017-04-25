@@ -14,7 +14,7 @@
 
 ### Routing
 
-@todo: routing
+Basic routing in Nette is quite simple and straightforward, but if there is complexity needed, it can be polished into very complex structure. Routing in CUK is fortunatelly simple and uses automatic detection of presenters and actions. This is managed through `App\RouterFactory` factory class in *create()* method. 
 
 ## Users Management
 
