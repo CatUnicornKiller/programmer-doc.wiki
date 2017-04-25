@@ -42,4 +42,4 @@ There is no reason to use plain SQL thus database abstraction was engaged, speci
 
 ## Payment Gateway
 
-@todo: link to payment gateway page
+More about payment gateway, its implementation and integration within external service, can be found in separate article [[Payment Gateway]].
