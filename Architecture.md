@@ -1,6 +1,6 @@
 # Architecture
 
-**CUK** system is **PHP** application presented through **HTML** web pages generated within. Some of the systems code can be written with features from PHP version 7, therefore this is its minimal usable version. Whole system is built on top of the **Nette** framework in the version **2.3** and due to some problems with forms, it cannot be updated to further versions without massive rewritting. Generation of HTML content is done through **Latte** templating framework.
+**CUK** system is **PHP** application presented through **HTML** web pages generated within. Some of the systems code can be written with features from PHP **version 7**, therefore this is its minimal usable version. Whole system is built on top of the **Nette** framework in the version **2.3** and due to some problems with forms, it cannot be updated to further versions without massive rewritting. Generation of HTML content is done through **Latte** templating framework.
 
 In this article you will find description of important parts of the system and its artitecture alongside with some interesting observations.
 
@@ -28,11 +28,13 @@ With users management is tightly coupled authorization of access to the resource
 
 ## Database Layer
 
-There is no reason to use plain SQL thus database abstraction was engaged, specifically well-known [**Doctrine 2 ORM**](http://www.doctrine-project.org/) framework. Configuration of Doctrine was described previously in [[Configuration]] article. All repositories and entities are placed within `App\Model` namespace, repositories are in subnamespace `Repository` and entities in `Entity`.
+There is no reason to use plain SQL, thus database abstraction was engaged, specifically well-known [**Doctrine 2 ORM**](http://www.doctrine-project.org/) framework. Configuration of Doctrine was described previously in [[Configuration]] article. All repositories and entities are placed within `App\Model` namespace, repositories are in subnamespace `Repository` and entities in `Entity`.
 
-@todo: database
+Entities introduced in CUK system are in most of the cases self-explainable and corresponds with the systems features, therefore is no need to describe them in detail. If there is need to serialize the entity into simple array `BaseEntity` can be used to achieve this.
 
-@todo: fixtures
+Repositories are kind of helper classes which are able to do some general operations on entities or engage custom operations which makes sense for some particular entities. For the general stuff there is `BaseRepository` from which all others should extend. Alongside with fetching there is also functionality of persisting or deleting entities.
+
+For better initial population/initiation of database there are prepared fixtures which are able to fill all countries, initial faculty with administrator and also with initial blank articles which are editable by the systems users. Whole this fun is located in `fixtures` folder and uses [**DoctrineFixtures**](https://github.com/DeprecatedPackages/DoctrineFixtures).
 
 ## Remote Loading
 
