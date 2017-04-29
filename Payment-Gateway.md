@@ -8,22 +8,49 @@ If you want to use some different payment gateway, simple replacement of the `Me
 
 With regard to the **IFMSA** and their range of activities, it is obvious that they need payment gateway on the multiple places/servers. Easy solution would be to have separate payment gateway implementation on the every such server, or to have one really big system which handles everything. Either of this is feasible, the first one is illogical concerning finances, the second one is just rubbish.
 
-Therefore it was decided that the CUK system should be able to handle **external payments**. Which means that the system is integrating payment gateway from FIO, but also expose interface which can be used within some external service/webpage the same way CUK uses Ecomm payment gateway. Description of how to use CUK payment gateway follows below.
+Therefore it was decided that the CUK system should be able to handle **external payments**. This means the CUK system is integrating payment gateway from FIO, but also expose interface which can be used within some external service/webpage the same way CUK uses Ecomm payment gateway. Description of how to use CUK payment gateway follows below.
 
 ## Implementation
 
-Implementation of payment method is located in `App\Payment` namespace and access points to this are defined in `EventsPaymentPresenter`.
+Implementation of payment method is located in `App\Payment` namespace and access points to this are defined in `EventsPaymentPresenter`. Mentioned presenter is used within CUK system to internal event payments and also to external payments where JSON answers are engaged. Detail description of the particular protocol is below in the next chapter.
 
-`App\Payment\External`
-
-`App\Payment\EcommMerchant`
-
-@todo: in CUK
+* `App\Payment` - payment embracing namespace
+	* `EventsTransactionsHelper` - 
+	* `ExternalTransactionsHelper` - 
+	* `PaymentParams` - general payment parameters loaded from configuration
+* `App\Payment\EcommMerchant` - defines functionality concerning Ecomm payment system
+	* `EcommParams` - 
+	* `EcommTransactionsHelper` - 
+	* `Merchant` - 
+	* `FakeMerchant` - 
+* `App\Payment\External` - defines functionality concerning external services
+	* `ExternalService` - represents one external service loaded from configuration
+	* `ExternalServices` - holder of all external services which are parsed and loaded from configuration
+* `EventsPaymentPresenter` - 
 
 ## Integration within External Service
 
-@todo
+@todo: steps which needs to be done
+
+@todo: service has to be added to configuration in CUK
 
 ```
 example
 ```
+
+### Protocol and Endpoints
+
+@todo: protocol and endpoints
+
+### Real-life Integration Example
+
+@todo
+
+https://github.com/Neloop/ifmsa-cz-pret-tnt-web
+https://github.com/Neloop/ifmsa-cz-pret-tnt-web/blob/master/app/presenters/PaymentPresenter.php
+
+https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment
+* PaymentConnection.php
+* PaymentParams.php
+* PaymentTransactionsHelper.php
+
