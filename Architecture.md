@@ -6,7 +6,7 @@ In this article you will find description of important parts of the system and i
 
 ## Nette Overview
 
-[**Nette**](https://nette.org/) is one of the top PHP frameworks according to developers. Nette is project developed by community and licensed by BSD license or the GNU GPL. On the framework pages you can find a lot of examples and tutorials which covers basic framework capabilities. In addition there is quite active [forum](https://forum.nette.org/cs/) in which you may ask anything you want about the Nette project.
+[**Nette**](https://nette.org/) is one of the top PHP frameworks according to developers. It is a project developed by community and licensed by BSD license or the GNU GPL. On the framework pages you can find a lot of examples and tutorials which covers basic framework capabilities. In addition there is quite active [forum](https://forum.nette.org/cs/) in which you may ask anything you want about the Nette project.
 
 Before reading and understanding CUK system you should be at least minimally familiar with Nette and its principles.
 
