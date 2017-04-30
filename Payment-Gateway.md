@@ -19,14 +19,18 @@ Implementation of payment method is located in `App\Payment` namespace and acces
 	* `ExternalTransactionsHelper` - 
 	* `PaymentParams` - general payment parameters loaded from configuration
 * `App\Payment\EcommMerchant` - defines functionality concerning Ecomm payment system
-	* `EcommParams` - 
+	* `EcommParams` - parameters which are used in Ecomm classes and helpers
 	* `EcommTransactionsHelper` - 
-	* `Merchant` - 
-	* `FakeMerchant` - 
+	* `Merchant` - **not included** - remote Ecomm server API caller
+	* `FakeMerchant` - imitates interface of the `Merchant` class, but without calls to remote server
 * `App\Payment\External` - defines functionality concerning external services
 	* `ExternalService` - represents one external service loaded from configuration
 	* `ExternalServices` - holder of all external services which are parsed and loaded from configuration
-* `EventsPaymentPresenter` - 
+* `EventsPaymentPresenter` - Defines access points and API for accessing payment feature. Further description follows below.
+
+### EventsPaymentPresenter
+
+@todo
 
 ## Integration within External Service
 
@@ -34,23 +38,67 @@ Implementation of payment method is located in `App\Payment` namespace and acces
 
 @todo: service has to be added to configuration in CUK
 
-```
-example
-```
-
 ### Protocol and Endpoints
 
-@todo: protocol and endpoints
+@todo: responses encoded in json
+
+#### Start Transaction
+
+**Endpoint:** POST `/events-payment/start-external-transaction`
+
+* *Query params:*
+	* **key** - 
+* *Post params:*
+	* **service** - 
+	* **amount** - 
+	* **currency** - 
+	* **ipAddress** - 
+	* **description** - 
+
+**Response:**
+
+* `error` - 
+* `url` - 
+* `transactionId` - 
+
+**Example Response:**
+
+```
+php
+```
+
+#### Get Transaction Results
+
+**Endpoint:** POST `/events-payment/get-external-transaction-result`
+
+* *Query params:*
+	* **key** - 
+* *Post params:*
+	* **service** - 
+	* **transactionId** - 
+
+**Response:**
+
+* `error` - 
+* `transactionId` -
+* `result` - 
+* `resultCode` - 
+* `result3dsecure` - 
+* `cardNumber` - 
+
+**Example Response:**
+
+```
+php
+```
 
 ### Real-life Integration Example
 
-@todo
+The CUK payment gateway was already used within one IFMSA project - **PRET & TNT Prague 2017**. PRET&TNT is training event which might be attended by participants from abroad, therefore at least simple registration was needed. During development of PRET&TNT webpages it was decided that integration of payment gateway would be nice feature which will simplify finances management for both involved parties (IFMSA CZ and participants). And that is why the CUK system was rewritten to be also payment gateway provider.
 
-https://github.com/Neloop/ifmsa-cz-pret-tnt-web
-https://github.com/Neloop/ifmsa-cz-pret-tnt-web/blob/master/app/presenters/PaymentPresenter.php
+Integration in [PRET&TNT webpages](https://github.com/Neloop/ifmsa-cz-pret-tnt-web) is quite easy and straightforward. Description of important classes follows:
 
-https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment
-* PaymentConnection.php
-* PaymentParams.php
-* PaymentTransactionsHelper.php
-
+* [PaymentParams](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentParams.php) - ff
+* [PaymentConnection](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentConnection.php) - ff
+* [PaymentTransactionsHelper](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentTransactionsHelper.php) - ff
+* [PaymentPresenter](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/blob/master/app/presenters/PaymentPresenter.php) - ff
