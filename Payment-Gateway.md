@@ -47,24 +47,33 @@ Implementation of payment method is located in `App\Payment` namespace and acces
 **Endpoint:** POST `/events-payment/start-external-transaction`
 
 * *Query params:*
-	* **key** - 
+	* **key** - access token defined by the CUK system
 * *Post params:*
-	* **service** - 
-	* **amount** - 
-	* **currency** - 
-	* **ipAddress** - 
-	* **description** - 
+	* **service** - identification of service which wants to use CUK payment gateway
+	* **amount** - amount of money to pay in the most basic currency (for euros it is cents)
+	* **currency** - currency code according to ISO 4217
+	* **ipAddress** - IP address of client which requested payment
+	* **description** - description of transaction, should be filled with some data identifying the transaction
 
 **Response:**
 
-* `error` - 
-* `url` - 
-* `transactionId` - 
+* `error` - present only if there was some error during transaction initiation, the other fields of response might not be included
+* `url` - address of actual payment gateway, where clients should be redirected
+* `transactionId` - identification of started transaction
 
 **Example Response:**
 
 ```
-php
+{
+	"error": "the description of the error"
+}
+
+OR
+
+{
+	"url": "https://payment.gateway/client?trans_id=zHE0CI%2BGO4n%2BJr9tXc7rXiy4M1I%3D",
+	"transactionId":"TgWeDoqJkLblajc010fVf8+Ybla="
+}
 ```
 
 #### Get Transaction Results
@@ -72,24 +81,46 @@ php
 **Endpoint:** POST `/events-payment/get-external-transaction-result`
 
 * *Query params:*
-	* **key** - 
+	* **key** - access token defined by the CUK system
 * *Post params:*
-	* **service** - 
-	* **transactionId** - 
+	* **service** - identification of service which wants to use CUK payment gateway
+	* **transactionId** - identification of transaction to which results are wanted
 
 **Response:**
 
-* `error` - 
-* `transactionId` -
-* `result` - 
-* `resultCode` - 
-* `result3dsecure` - 
-* `cardNumber` - 
+* `error` - present only if there was some error during transaction initiation, the other fields of response might not be included
+* `transactionId` - transaction identification, only returned back without any change
+* `result` - one of the following values: OK, FAILED, DECLINED, REVERSED, TIMEOUT, PENDING
+* `resultCode` - three numbers as returned by the payment server, the values 000 is for successful approved transaction
+* `result3dsecure` - one of the following: DECLINED, AUTHENTICATED, NOTPARTICIPATED, NO_RANGE, ATTEMPTED, UNAVAILABLE, ERROR, SYSERROR, UNKNOWNSCHEME, FAILED
+* `cardNumber` - usually filled with asterisks, not given from the bank
 
 **Example Response:**
 
 ```
-php
+{
+	"error": "the description of the error"
+}
+
+OR
+
+{
+	"transactionId": "TgWeDoqJkLblajc010fVf8+Ybla=",
+	"result": "TIMEOUT",
+	"resultCode": "",
+	"result3dsecure": "FAILED",
+	"cardNumber": ""
+}
+
+OR
+
+{
+	"transactionId":"TgWeDoqJkLblajc010fVf8+Ybla=",
+	"result": "OK",
+	"resultCode": "000",
+	"result3dsecure": "AUTHENTICATED",
+	"cardNumber": "****************"
+}
 ```
 
 ### Real-life Integration Example
