@@ -40,7 +40,7 @@ Implementation of payment method is located in `App\Payment` namespace and acces
 
 ### Protocol and Endpoints
 
-@todo: responses encoded in json
+Endpoints for external payments are done in kind-of RESTfull way. Responses from server are encoded into **JSON** format. Externally there are only two exposed endpoints, one for the starting of the transaction and the second for the fetching transaction results. Description of endpoints and their responses can be found below.
 
 #### Start Transaction
 
@@ -91,7 +91,7 @@ OR
 * `error` - present only if there was some error during transaction initiation, the other fields of response might not be included
 * `transactionId` - transaction identification, only returned back without any change
 * `result` - one of the following values: OK, FAILED, DECLINED, REVERSED, TIMEOUT, PENDING
-* `resultCode` - three numbers as returned by the payment server, the values 000 is for successful approved transaction
+* `resultCode` - three numbers as returned by the payment server, the value 000 is for successful approved transaction
 * `result3dsecure` - one of the following: DECLINED, AUTHENTICATED, NOTPARTICIPATED, NO_RANGE, ATTEMPTED, UNAVAILABLE, ERROR, SYSERROR, UNKNOWNSCHEME, FAILED
 * `cardNumber` - usually filled with asterisks, not given from the bank
 
@@ -129,7 +129,10 @@ The CUK payment gateway was already used within one IFMSA project - **PRET & TNT
 
 Integration in [PRET&TNT webpages](https://github.com/Neloop/ifmsa-cz-pret-tnt-web) is quite easy and straightforward. Description of important classes follows:
 
-* [PaymentParams](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentParams.php) - ff
-* [PaymentConnection](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentConnection.php) - ff
-* [PaymentTransactionsHelper](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentTransactionsHelper.php) - ff
-* [PaymentPresenter](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/blob/master/app/presenters/PaymentPresenter.php) - ff
+* [PaymentParams](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentParams.php) - Parameters loaded from configuration file, this holder is used withing following classes.
+* [PaymentConnection](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentConnection.php) - Realisation of very simple remote API calls pointing to the CUK system. This class is used only for execution of remote calls with the help of Guzzle library.
+* [PaymentTransactionsHelper](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentTransactionsHelper.php) - Payment gateway transaction helper which manages connection to the remote server through `PaymentConnection` above and also takes care of persisting transaction states.
+* [PaymentPresenter](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/blob/master/app/presenters/PaymentPresenter.php) - Points accessible to the users of the webpages. Important actions are `startTransaction`, `transactionOk` and `transactionFail`.
+	* `startTransaction` - Starts new transaction by constructing all its parameters and requesting new transaction from the CUK system. If the start of the transaction on the CUK was successful, a URL address of the payment gateway is returned back and user is redirected to it.
+	* `transactionOk` - If the transaction was successful then the CUK system will redirect user to this defined endpoint, where transaction is marked as correct or incorrect according to proper obtained state.
+	* `transactionFail` - If the transaction was not successful then the CUK system will redirect user to this defined endpoint. Transaction is marked as failed and proper error message is displayed to the user.
