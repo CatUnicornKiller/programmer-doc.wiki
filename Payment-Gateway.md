@@ -68,13 +68,30 @@ Endpoints concerning payment:
 
 ## Integration within External Service
 
-@todo: steps which needs to be done
+Description of step which needs to be done when integration CUK payment gateway into website follows:
 
-@todo: service has to be added to configuration in CUK
+* Make up unique identifier for new external service, which will serve for service identification
+* Decide items mentioned in [[Configuration]] concerning external services:
+	* _transactionParamId_ - transaction ID query (GET) parameter key which will be used when redirecting to _okRedirectionUrl_ and _failRedirectionUrl_
+	* _errorParamId_ - error message query (GET) parameter key which will be used when redirecting to _failRedirectionUrl_
+	* _okRedirectionUrl_ - address to which user will be redirected after successful payment (have to be specified without query params)
+	* _failRedirectionUrl_ - address to which user will be redirected after failed payment (have to be specified without query params)
+* All previous parameters should be filled in correct format into CUK configuration by its administrator
+* Get access token key from CUK administrator, this key has to be used when accessing CUK endpoints as described below
+* Implement all necessary endpoints within external service, this includes
+	* `startTransaction` - In here these things should be done:
+		* ff
+		* (Detailed description of POST parameters needed by CUK is described below in _Endpoints_ section)
+	* `transactionOk` - Have to correspond with URL which is placed in CUK configuration. Furthermore following should be done here:
+		* ff
+	* `transactionFail` - Have to correspond with URL which is placed in CUK configuration. Furthermore following should be done here:
+		* ff
+
+Real-life payment gateway integration example/website can be found below.
 
 ### Protocol and Endpoints
 
-Endpoints for external payments are done in kind-of RESTfull way. Responses from server are encoded into **JSON** format. Externally there are only two exposed endpoints, one for the starting of the transaction and the second for the fetching transaction results. Description of endpoints and their responses can be found below.
+CUK endpoints for external payments are done in kind-of RESTfull way. Responses from server are encoded into **JSON** format. Externally there are only two exposed endpoints, one for the starting of the transaction and the second for the fetching transaction results.  Please note that transaction identifier have to be urlencoded if used as query parameters! Description of endpoints and their responses can be found below.
 
 #### Start Transaction
 
