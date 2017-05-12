@@ -15,12 +15,12 @@ Therefore it was decided that the CUK system should be able to handle **external
 Implementation of payment method is located in `App\Payment` namespace and access points to this are defined in `EventsPaymentPresenter`. Mentioned presenter is used within CUK system to internal event payments and also to external payments where JSON answers are engaged. Detail description of the particular protocol is below in the next chapter.
 
 * `App\Payment` - payment embracing namespace
-	* `EventsTransactionsHelper` - 
-	* `ExternalTransactionsHelper` - 
+	* `EventsTransactionsHelper` - Described below in more detail.
+	* `ExternalTransactionsHelper` - Described below in more detail.
 	* `PaymentParams` - general payment parameters loaded from configuration
 * `App\Payment\EcommMerchant` - defines functionality concerning Ecomm payment system
 	* `EcommParams` - parameters which are used in Ecomm classes and helpers
-	* `EcommTransactionsHelper` - 
+	* `EcommTransactionsHelper` - Described below in more detail.
 	* `Merchant` - **not included** - remote Ecomm server API caller
 	* `FakeMerchant` - imitates interface of the `Merchant` class, but without calls to remote server
 * `App\Payment\External` - defines functionality concerning external services
@@ -28,9 +28,43 @@ Implementation of payment method is located in `App\Payment` namespace and acces
 	* `ExternalServices` - holder of all external services which are parsed and loaded from configuration
 * `EventsPaymentPresenter` - Defines access points and API for accessing payment feature. Further description follows below.
 
+### EcommTransactionsHelper
+
+Publicly usable methods:
+
+* `startTransaction()`
+* `processTransactionOk()`
+* `processTransactionFail()`
+* `reverseTransaction()`
+* `closeBusinessDay()`
+
+### EventsTransactionsHelper
+
+Publicly usable methods:
+
+* `startTransaction()`
+* `processTransactionOk()`
+* `reverseTransaction()`
+
+### ExternalTransactionsHelper
+
+Publicly usable methods:
+
+* `findService()`
+* `startTransaction()`
+
 ### EventsPaymentPresenter
 
-@todo
+Endpoints concerning payment:
+
+* `startEventTransaction`
+* `reverseEventTransaction`
+* `transactionOk`
+* `transactionIncorrect`
+* `transactionFail`
+* `closeBusinessDay`
+* `startExternalTransaction`
+* `getExternalTransactionResult`
 
 ## Integration within External Service
 
@@ -132,7 +166,7 @@ Integration in [PRET&TNT webpages](https://github.com/Neloop/ifmsa-cz-pret-tnt-w
 * [PaymentParams](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentParams.php) - Parameters loaded from configuration file, this holder is used withing following classes.
 * [PaymentConnection](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentConnection.php) - Realisation of very simple remote API calls pointing to the CUK system. This class is used only for execution of remote calls with the help of Guzzle library.
 * [PaymentTransactionsHelper](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/tree/master/app/helpers/payment/PaymentTransactionsHelper.php) - Payment gateway transaction helper which manages connection to the remote server through `PaymentConnection` above and also takes care of persisting transaction states.
-* [PaymentPresenter](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/blob/master/app/presenters/PaymentPresenter.php) - Points accessible to the users of the webpages. Important actions are `startTransaction`, `transactionOk` and `transactionFail`.
+* [PaymentPresenter](https://github.com/Neloop/ifmsa-cz-pret-tnt-web/blob/master/app/presenters/PaymentPresenter.php) - Pages accessible to the users of the webpages. Important actions are `startTransaction`, `transactionOk` and `transactionFail`.
 	* `startTransaction` - Starts new transaction by constructing all its parameters and requesting new transaction from the CUK system. If the start of the transaction on the CUK was successful, a URL address of the payment gateway is returned back and user is redirected to it.
 	* `transactionOk` - If the transaction was successful then the CUK system will redirect user to this defined endpoint, where transaction is marked as correct or incorrect according to proper obtained state.
 	* `transactionFail` - If the transaction was not successful then the CUK system will redirect user to this defined endpoint. Transaction is marked as failed and proper error message is displayed to the user.
