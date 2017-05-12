@@ -20,8 +20,8 @@ Description of configurable items, bold ones are required, italics ones are opti
 			* **{name of the service}** - unique identifier of the service which is used for service identification
 				* **transactionParamId** - key value of the transaction ID query parameter
 				* **errorParamId** - key value of the error query parameter
-				* okRedirectionUrl** - if transaction was successful and originated from this service, user will be redirected to this address
-				* failRedirectionUrl** - if transaction failed and originated from this service, user will be redirected to this address
+				* **okRedirectionUrl** - if transaction was successful and originated from this service, user will be redirected to this address
+				* **failRedirectionUrl** - if transaction failed and originated from this service, user will be redirected to this address
 	* _profileImgDir_ - Folder where profile images of users should be located. Default: `/profiles_img/`
     * _showroomImgDir_ - Folder containing images of officers in showroom. Default: `/showroom_img/`
     * _articlesImgDir_ - Images uploaded through articles editor will be stored here. Default: `/articles_img/`
