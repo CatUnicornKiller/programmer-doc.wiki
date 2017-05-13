@@ -30,41 +30,41 @@ Implementation of payment method is located in `App\Payment` namespace and acces
 
 ### EcommTransactionsHelper
 
-Publicly usable methods:
+Manages proper calling of the Ecomm payment server and also the work with database entities and proper storing of the information gained from the remote server. It contains following methods:
 
-* `startTransaction()`
-* `processTransactionOk()`
-* `processTransactionFail()`
-* `reverseTransaction()`
-* `closeBusinessDay()`
+* `startTransaction()` - Start transaction by calling `Merchant` and after that process results. Constructs proper database entities representing started transactions or payment error entities in case of failed start of transaction. In case of successful start this method returns URL and constructed database entity, otherwise it throws an exception.
+* `processTransactionOk()` - From the given transaction gets identification and based on that try to gets results from the Ecomm payment server. In case of successful transaction store results to the given transaction entity and return boolean information about transaction correctness. If the transaction was not successful store payment error into database and throw an exception.
+* `processTransactionFail()` - Payment gateway redirected user to the failed transaction endpoint. This method then gets results from the Ecomm payment server and store them into payment error entity.
+* `reverseTransaction()` - Tries to reverse transaction by calling Ecomm payment server. If the reversal was successful, then store its results into database, otherwise create and store payment error entity and throw an exception.
+* `closeBusinessDay()` - Calls Ecomm payment server for business day closure. If the closure was successful store results into batch payment entity, otherwise insert payment error entity and throw an exception.
 
 ### EventsTransactionsHelper
 
-Publicly usable methods:
+Serves for proper management of internal CUK events transactions. It contains following methods:
 
-* `startTransaction()`
-* `processTransactionOk()`
-* `reverseTransaction()`
+* `startTransaction()` - Constructs transaction description, amount and gets client ip address and start transaction using helper class. After that assign previously started transaction to appropriate participant and return redirection URL.
+* `processTransactionOk()` - Uses helper class to process transaction and if it was correct mark event as paid for appropriate participant.
+* `reverseTransaction()` - Reverses transaction and mark event as not paid for appropriate participant.
 
 ### ExternalTransactionsHelper
 
-Publicly usable methods:
+Helper class for external transaction functionality. It contains following methods:
 
-* `findService()`
-* `startTransaction()`
+* `findService()` - From all the registered external services given in the configuration, find the one with the right identification or throw an exception if it cannot be found.
+* `startTransaction()` - Finds proper service within all services and construct proper description for the transaction. After that just start transaction by calling Ecomm payment server. If successful then return URL to which users should be redirected and the transaction database entity.
 
 ### EventsPaymentPresenter
 
-Endpoints concerning payment:
+Presenter containing all CUK endpoints concerning payment:
 
-* `startEventTransaction`
-* `reverseEventTransaction`
-* `transactionOk`
-* `transactionIncorrect`
-* `transactionFail`
-* `closeBusinessDay`
-* `startExternalTransaction`
-* `getExternalTransactionResult`
+* `startEventTransaction` - Accessible only to the incomings which wants to pay for the event. At first all kind of stuff has to be checked to be sure incoming can start the transaction. After that transaction is attempted to start by calling Ecomm payment gateway server. If successful user is redirected to payment gateway.
+* `reverseEventTransaction` - Implemented but not accessible!
+* `transactionOk` - User is redirected here from Ecomm payment gateway if the payment was executed and results have to be processed. In case of external transaction user is properly redirected to the external service. Otherwise (internal CUK transaction) results of transaction are stored. If the transaction was correct, then successful payment page is displayed, if it was incorrect user is forwarded to the `transactionIncorrect` page.
+* `transactionIncorrect` - Displays detail information about incorrect transaction based on given result code
+* `transactionFail` - User is redirected here from Ecomm payment gateway if the payment was unsuccessful and failed quite badly. In case of external transaction user is redirected to the external service failure page defined in configuration. Otherwise transaction failure is written into database and user is gifted with payment failure message.
+* `closeBusinessDay` - Has to be executed once a day, preferably at 00:00, using cron service. Endpoint is accessible only with proper access key
+* `startExternalTransaction` - Endpoint accessible only with POST request and proper access key. Response is returned in JSON format. Gets all needed parameters and attempt to start transaction with them using Ecomm payment gateway. In case of successful start return transaction identification and URL to which user should be redirected.
+* `getExternalTransactionResult` - Endpoint accessible only with POST request and proper access key. Response is returned in JSON format. Based on given transaction identification find transaction in database and return its results to the remote caller.
 
 ## Integration within External Service
 
