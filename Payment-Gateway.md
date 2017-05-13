@@ -68,7 +68,9 @@ Endpoints concerning payment:
 
 ## Integration within External Service
 
-Description of step which needs to be done when integration CUK payment gateway into website follows:
+Description of step which needs to be done when integration CUK payment gateway into website follows.
+
+### Preparations
 
 * Make up unique identifier for new external service, which will serve for service identification
 * Decide items mentioned in [[Configuration]] concerning external services:
@@ -78,22 +80,50 @@ Description of step which needs to be done when integration CUK payment gateway 
 	* _failRedirectionUrl_ - address to which user will be redirected after failed payment (have to be specified without query params)
 * All previous parameters should be filled in correct format into CUK configuration by its administrator
 * Get access token key from CUK administrator, this key has to be used when accessing CUK endpoints as described below
-* Implement all necessary endpoints within external service, this includes
-	* `startTransaction` - In here these things should be done:
-		* ff
-		* (Detailed description of POST parameters needed by CUK is described below in _Endpoints_ section)
-	* `transactionOk` - Have to correspond with URL which is placed in CUK configuration. Furthermore following should be done here:
-		* ff
-	* `transactionFail` - Have to correspond with URL which is placed in CUK configuration. Furthermore following should be done here:
-		* ff
 
-Real-life payment gateway integration example/website can be found below.
+### External Service Implementation
 
-### Protocol and Endpoints
+Implement all necessary endpoints within external service, this includes:
+
+* `startTransaction` - In here these things should be done:
+	* Prepare transaction description which might come in handy during debugging or some non-standard situations. Please note that this description can have only 125 characters.
+	* Prepare amount of money which will be paid by user and currency of payment
+	* Get IP address of user
+	* Make POST request to the CUK system to _Start Transaction_ endpoint with all previously prepared information (Detailed description of POST parameters needed by CUK is described below in _Protocol and Endpoints_ section)
+	* Process JSON response from the CUK system and if the transaction start was successful:
+		* Store transaction details into database
+		* Redirect user to the URL of the payment gateway taken from the CUK response
+	* If the transaction start was not successful:
+		* Store transaction failure into database
+		* Display some human-readable error message to the user
+* `transactionOk` - Have to correspond with URL which is placed in CUK configuration. Furthermore following should be done here:
+	* In here previously stated _transactionParamId_ key should be used as query (GET) parameter name
+	* From the transaction identification locate transaction within database
+	* Make POST request to the CUK system to _Get Transaction Results_ endpoint (Detailed description of POST parameters needed by CUK is described below in _Protocol and Endpoints_ section)
+	* Process JSON response from previous request, there are three possible situations:
+		* Transaction was successful and is correct
+			* Store all previously gained successful results of transaction into database
+			* Mark your internal stuff (event or product) as paid
+			* Display successful payment message to user
+		* Transaction was not correctly executed and is not paid
+			* Store all previously gained results of transaction into database
+			* Display user information about not correctly executed payment and based on result code determine the cause of the problem
+		* Transaction was not successful and failed misserably
+			* Store payment error into database
+			* Display user some human-readable error message
+* `transactionFail` - Have to correspond with URL which is placed in CUK configuration. Furthermore following should be done here:
+	* Previously defined _transactionParamId_ and _errorParamId_ should be used here as query parameter names
+	* Based on given transaction identification locate transaction in database
+	* Make POST request to the CUK system to _Get Transaction Results_ endpoint (Detailed description of POST parameters needed by CUK is described below in _Protocol and Endpoints_ section)
+	* Store failed transaction details alongside with response to the database
+
+Real-life payment gateway integration example/website can be found below in _Real-life Integration Example_ section.
+
+## Protocol and Endpoints
 
 CUK endpoints for external payments are done in kind-of RESTfull way. Responses from server are encoded into **JSON** format. Externally there are only two exposed endpoints, one for the starting of the transaction and the second for the fetching transaction results.  Please note that transaction identifier have to be urlencoded if used as query parameters! Description of endpoints and their responses can be found below.
 
-#### Start Transaction
+### Start Transaction
 
 **Endpoint:** POST `/events-payment/start-external-transaction`
 
@@ -127,7 +157,7 @@ OR
 }
 ```
 
-#### Get Transaction Results
+### Get Transaction Results
 
 **Endpoint:** POST `/events-payment/get-external-transaction-result`
 
@@ -174,7 +204,7 @@ OR
 }
 ```
 
-### Real-life Integration Example
+## Real-life Integration Example
 
 The CUK payment gateway was already used within one IFMSA project - **PRET & TNT Prague 2017**. PRET&TNT is training event which might be attended by participants from abroad, therefore at least simple registration was needed. During development of PRET&TNT webpages it was decided that integration of payment gateway would be nice feature which will simplify finances management for both involved parties (IFMSA CZ and participants). And that is why the CUK system was rewritten to be also payment gateway provider.
 
