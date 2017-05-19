@@ -15,6 +15,7 @@ If you have only **FTP** access to the remote web-server all following steps has
 * First you have to clone git repository hosted on github: `git clone https://github.com/CatUnicornKiller/web-app`. This will create *web-app* directory in current folder, the directory will contain **CUK** web application with its source codes.
 * In the freshly cloned repository libraries are missing. Download and installation of them is performed using composer `composer install`. Which download and emplace all needed libraries into *vendor* folder.
 * Create a database with some suitable name and fill in the access information in `app/config/config.local.neon`. Example configuration file can be found in `app/config/config.local.example.neon`. Alongside database access there are multiple configuration options which can be set to web application. For further information about configuration please see separated [[Configuration]] article.
+* Create directories for article, events, profile and showroom images which are specified in configuration file.
 * Setup the database schema by running `php index.php orm:schema-tool:update --force`, which will create database tables and relations from *doctrine* entities.
 * Fill database with initial values by running `php index.php db:fill`. This command will fill countries, initial faculty, admin user and initialize pages. For further details see `fixtures` folder.
 
